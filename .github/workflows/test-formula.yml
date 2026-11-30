@@ -1,0 +1,20 @@
+name: Test Formula
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test-formula:
+    runs-on: macos-latest
+    steps:
+      - name: Set up Homebrew
+        uses: Homebrew/actions/setup-homebrew@main
+      - name: Build formula from source
+        run: brew install --build-from-source amazon-ion/ion-cli/ion-cli
+      - name: Run formula test
+        run: brew test amazon-ion/ion-cli/ion-cli
